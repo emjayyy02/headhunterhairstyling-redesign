@@ -32,16 +32,10 @@
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
   </svg>
 
-  <div class="info-bar" role="region" aria-label="Salon location and phone">
-    <div class="container">
-      <a href="contact.html"><svg class="icon" aria-hidden="true"><use href="#pin"/></svg>205 S Baylen St., Pensacola, FL 32502</a>
-      <a href="tel:+18504333308"><svg class="icon" aria-hidden="true"><use href="#phone"/></svg>850-433-3308</a>
-    </div>
-  </div>
   <header class="site-header">
-    <div class="container header-row">
+    <div class="header-row">
       <a class="brand" href="index.html">
-        <img src="../images/logo.png" width="185" height="102" alt="Headhunter Hairstyling home">
+        <img src="../images/web/logo-black.png" width="160" height="95" alt="Headhunter Hairstyling home">
       </a>
       <input class="visually-hidden" type="checkbox" id="nav-toggle" aria-controls="navigation">
       <label class="menu-toggle" for="nav-toggle">
@@ -50,16 +44,26 @@
           <path d="M3 10h26"/><path d="M3 22h26"/>
         </svg>
       </label>
+      <details class="menu-disclosure">
+        <summary aria-controls="navigation"><span class="visually-hidden">Navigation menu</span></summary>
+      </details>
+      <a class="header-call" href="tel:+18504333308" aria-label="Call 850-433-3308">
+        <svg class="icon" aria-hidden="true"><use href="#phone"/></svg>
+      </a>
       <nav id="navigation" aria-label="Main">
-        <div class="nav-links">
+        <div class="nav-links nav-links--start">
           <a class="underline" href="index.html">Home</a>
           <a class="underline" href="services.html" style="--i:1">Services</a>
-          <a class="underline" href="stylists.html" aria-current="page" style="--i:2">Stylists</a>
-          <a class="underline" href="contact.html" style="--i:3">Contact</a>
         </div>
-        <a class="btn btn--primary" href="tel:+18504333308">
-          <svg class="icon" aria-hidden="true"><use href="#phone"/></svg>Call 850-433-3308
-        </a>
+        <div class="nav-end">
+          <div class="nav-links">
+            <a class="underline" href="stylists.html" aria-current="page" style="--i:2">Stylists</a>
+            <a class="underline" href="contact.html" style="--i:3">Contact</a>
+          </div>
+          <a class="btn btn--solid" href="tel:+18504333308">
+            <svg class="icon" aria-hidden="true"><use href="#phone"/></svg>Call 850-433-3308
+          </a>
+        </div>
         <address>205 S Baylen St., Pensacola, FL 32502</address>
       </nav>
     </div>
