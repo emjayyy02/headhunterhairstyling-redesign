@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Contact &amp; Booth Rentals | Headhunter Hairstyling, Pensacola</title>
   <meta name="description" content="Call 850-433-3308 to book at Headhunter Hairstyling in downtown Pensacola. Get directions, request a quote or ask about booth rentals.">
+  <meta property="og:title" content="Contact &amp; Booth Rentals | Headhunter Hairstyling, Pensacola">
+  <meta property="og:description" content="Call 850-433-3308 to book at Headhunter Hairstyling in downtown Pensacola. Get directions, request a quote or ask about booth rentals.">
+  <meta property="og:image" content="../images/home-storefront.png">
+  <meta property="og:image:alt" content="Headhunter Hairstyling on South Baylen Street in Pensacola">
+  <link rel="icon" type="image/png" href="../images/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
@@ -27,7 +32,7 @@
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
   </svg>
 
-  <div class="info-bar">
+  <div class="info-bar" role="region" aria-label="Salon location and phone">
     <div class="container">
       <a href="contact.html"><svg class="icon" aria-hidden="true"><use href="#pin"/></svg>205 S Baylen St., Pensacola, FL 32502</a>
       <a href="tel:+18504333308"><svg class="icon" aria-hidden="true"><use href="#phone"/></svg>850-433-3308</a>
@@ -61,7 +66,7 @@
   </header>
 
   <main id="main" tabindex="-1">
-    <section class="services-hero section--dark">
+    <section class="page-hero section--dark">
       <div class="container stack">
         <p class="eyebrow load-in">Visit us</p>
         <h1 class="display load-in" style="--i:1">Contact <em>the salon</em></h1>
@@ -115,11 +120,11 @@
             action="mailto:info@headhunterhairstyling.com" method="post" enctype="text/plain">
             <div>
               <label for="name">Name <span>(required)</span></label>
-              <input id="name" name="Name" autocomplete="name" required>
+              <input id="name" type="text" name="Name" autocomplete="name" required>
             </div>
             <div>
               <label for="email">Email <span>(required)</span></label>
-              <input id="email" name="Email" type="email" autocomplete="email" required>
+              <input id="email" spellcheck="false" name="Email" type="email" autocomplete="email" required>
             </div>
             <div>
               <label for="phone-number">Phone</label>
