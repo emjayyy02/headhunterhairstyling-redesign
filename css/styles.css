@@ -34,6 +34,7 @@
   --gutter: clamp(1rem, 5vw, 5rem);
   --header-h: clamp(5rem, 9vw, 6.5rem);
   --header-scroll: 80px;
+  --category-h: calc(var(--target) + 2 * var(--s2));
   --target: 44px;
   --radius: 1rem;
   --arch: 50% 50% var(--radius) var(--radius) / 35% 35% var(--radius) var(--radius);
@@ -579,9 +580,167 @@ body:has(#nav-toggle:checked) > :is(main, footer, .skip-link) {
   .home-visit .home-split { grid-template-columns: 4fr 5fr; }
 }
 
+/* Services */
+.services-hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  min-height: 55svh;
+  padding-block: calc(var(--header-h) + var(--s6)) var(--s8);
+  overflow: hidden;
+}
+/* Fine curved lines echo the oval salon mark. */
+.services-hero::before, .services-hero::after {
+  content: "";
+  position: absolute;
+  inset: -45% -30% -35% 45%;
+  z-index: -1;
+  background: repeating-radial-gradient(ellipse, transparent 0 13px, var(--gold-40) 14px, transparent 15px 20px);
+  mask-image: linear-gradient(90deg, transparent, var(--deep-80) 75%);
+  transform: rotate(32deg);
+}
+.services-hero::after { inset: 30% -20% -100% 25%; transform: rotate(-28deg); }
+.services-hero em { color: var(--gold); }
+.services-hero .lead { text-wrap: balance; }
+.price-notice {
+  margin-block: var(--s5) var(--s3);
+  padding: var(--s1) var(--s3);
+  border-left: 3px solid var(--gold);
+  background: var(--cream);
+  font-weight: 500;
+}
+.category-nav {
+  position: sticky;
+  top: var(--header-h);
+  z-index: 5;
+  background: var(--cream);
+  box-shadow: 0 1px var(--gold-40);
+}
+.category-nav .container {
+  display: flex;
+  gap: var(--s1);
+  width: 100%;
+  max-width: var(--container);
+  padding: var(--s2) var(--gutter);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--gutter);
+  scrollbar-width: none;
+}
+.category-nav a {
+  display: grid;
+  place-items: center;
+  flex: none;
+  min-height: var(--target);
+  padding-inline: var(--s3);
+  scroll-snap-align: start;
+  border: 1px solid var(--gold);
+  border-radius: var(--pill);
+  font-size: var(--small);
+  font-weight: 500;
+  text-decoration: none;
+}
+.category-nav a:is(:hover, :focus-visible),
+.menus:has(#cut:target) [href="#cut"],
+.menus:has(#color:target) [href="#color"],
+.menus:has(#foil-color:target) [href="#foil-color"],
+.menus:has(#styling:target) [href="#styling"],
+.menus:has(#hair-removal:target) [href="#hair-removal"] {
+  background: var(--deep);
+  color: var(--cream);
+  border-color: var(--deep);
+}
+/* The root scroll padding already accounts for the header. */
+.price-menu { scroll-margin-top: calc(var(--category-h) - var(--s2)); }
+.menu-body a { scroll-margin-top: calc(var(--category-h) + var(--s1)); }
+.price-menu {
+  display: grid;
+  align-items: start;
+  gap: var(--s4);
+  padding-block: clamp(3rem, 6vw, 6rem);
+  border-bottom: 1px solid var(--gold);
+}
+.menu-heading {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2) var(--s3);
+  align-items: center;
+}
+.menu-heading span { font: 500 var(--heading)/1 var(--serif); color: var(--deep-80); }
+.menu-heading :is(img, svg) { width: var(--s6); }
+.menu-heading h2 { width: 100%; font-size: clamp(2.6rem, 5vw, 4.5rem); }
+.menu-body { min-width: 0; }
+.menu-body h3 + p { margin-top: var(--s1); }
+.price-list { margin: 0; font-variant-numeric: tabular-nums; }
+.menu-body p + .price-list { margin-top: var(--s3); }
+.price-list > div {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s1);
+  position: relative;
+  padding: var(--s2) var(--s1) var(--s2) var(--s2);
+  font-size: clamp(.9375rem, .85rem + .4vw, 1.1875rem);
+  line-height: 1.45;
+}
+.price-list > div::before {
+  content: "";
+  position: absolute;
+  inset: var(--s2) auto var(--s2) 0;
+  width: 3px;
+  background: var(--gold);
+  opacity: 0;
+}
+.price-list > div::after {
+  content: "";
+  flex: 1 0 var(--s2);
+  border-bottom: 2px dotted var(--gold);
+}
+.price-list dd {
+  order: 1;
+  margin: 0;
+  flex: none;
+  max-width: 48%;
+  text-align: right;
+  font-weight: 600;
+}
+.price-list a { display: inline-grid; align-items: center; min-height: var(--target); }
+.price-list > div:is(:hover, :focus-within) { background: var(--cream-gold); }
+.price-list > div:is(:hover, :focus-within)::before { opacity: 1; }
+.wax-prep {
+  margin-block: var(--s4);
+  padding: clamp(1rem, 3vw, 2.5rem);
+  border-radius: var(--radius);
+  background: var(--cream-gold);
+}
+.wax-prep ul { padding-left: 1.2em; }
+.wax-prep li + li { margin-top: var(--s1); }
+.wax-prep .btn { text-align: center; padding-block: var(--s2); }
+.service-cta { border-bottom: 1px solid var(--gold-40); }
+.service-cta .container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s3) var(--s4);
+  padding-block: var(--s8);
+}
+.service-cta h2 { width: 100%; max-width: 15ch; }
+@media (min-width: 640px) {
+  .category-nav .container { justify-content: safe center; padding-inline: var(--s2); }
+  .price-list > div { gap: var(--s2); padding-inline: var(--s3); }
+}
+@media (min-width: 900px) {
+  .category-nav .container { gap: var(--s2); }
+  .price-menu { grid-template-columns: 2fr 3fr; gap: var(--s6); }
+  .menu-heading { position: sticky; top: calc(var(--header-h) + var(--category-h) + var(--s5)); }
+  .menu-heading :is(img, svg) { width: var(--s8); }
+  .service-cta h2 { flex: 1; margin-right: auto; }
+}
+
 /* Motion */
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
+  .price-list > div::before { transition: opacity var(--fast) var(--ease-out); }
   @keyframes hero-zoom { to { transform: scale(1.045); } }
   .hero-photo { animation: hero-zoom var(--loop) var(--ease-in-out) infinite alternate; }
   .service-card::after, .brand-row img { transition: opacity var(--medium) var(--ease-out); }
@@ -607,6 +766,7 @@ body:has(#nav-toggle:checked) > :is(main, footer, .skip-link) {
     }
   }
   @supports (animation-timeline: scroll()) {
+    .category-nav { top: calc(var(--header-h) - var(--s2)); }
     @keyframes solidify {
       from { opacity: 0; }
       to { opacity: 1; transform: translateY(-1rem); }
