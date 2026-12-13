@@ -22,7 +22,7 @@ This is a school final project and may also be shown to the owner as a concept. 
 - From a file in /views, paths are: ../css/styles.css, ../images/<name>, ../files/<name>. Links between pages stay in the same folder (index.html, services.html, stylists.html, contact.html). Never use absolute paths.
 - css/styles.css: all reusable values live in :root at the top (colors, fonts, type scale, spacing scale, radii, shadows, easing, durations, container width, header height). Below that, organized sections with clear comment headers: reset, base, layout, header/nav, buttons, components, then one section per page, then motion, then reduced-motion.
 - Mobile-first: base styles are for phones; use only min-width media queries (about 640px, 900px, 1200px). Must work from 320px to 1920px+ with no horizontal scroll.
-- On small screens the nav becomes a hamburger menu, built with CSS only (a visually hidden checkbox + label). It must be keyboard accessible with a visible focus state, have an accessible label, and open a full-screen overlay with a smooth transition. Lock page scroll while open using html:has(#nav-toggle:checked).
+- On small screens the nav becomes a hamburger menu, built with CSS only (a visually hidden checkbox + label). It must be keyboard accessible with a visible focus state, have an accessible label, and open a compact menu that expands from the floating pill with a smooth transition. Keep the page scrollable while open.
 - Every page has: <html lang="en">, a unique <title> and meta description, one <h1>, a skip link, header/nav/main/footer landmarks.
 
 ### Truth rules (no fake content)
