@@ -2,6 +2,8 @@
 
 This student UI/UX project reimagines [headhunterhairstyling.com](https://www.headhunterhairstyling.com/) for a Pensacola, FL salon open since 1978. The four pages use plain HTML and CSS with no JavaScript.
 
+Check the site here ----> [Redesigned Website](https://emjayyy02.github.io/headhunterhairstyling-redesign/)
+
 ## Pages
 
 - [Home](views/index.html) — `views/index.html`
