@@ -121,30 +121,24 @@
         <section class="contact-panel contact-message">
           <h2 id="message-title">Send a message</h2>
           <p id="form-intro">Use this form for special requests or quotes. To book an appointment, please call 850-433-3308.</p>
-          <form id="contact-form" aria-labelledby="message-title" aria-describedby="form-intro email-note"
-            action="mailto:info@headhunterhairstyling.com" method="post" enctype="text/plain">
-            <div>
-              <label for="name">Name <span>(required)</span></label>
-              <input id="name" type="text" name="Name" autocomplete="name" required>
-            </div>
-            <div>
-              <label for="email">Email <span>(required)</span></label>
-              <input id="email" spellcheck="false" name="Email" type="email" autocomplete="email" required>
-            </div>
-            <div>
-              <label for="phone-number">Phone</label>
-              <input id="phone-number" name="Phone" type="tel" autocomplete="tel">
-            </div>
+          <form id="contact-form" action="https://mail.google.com/mail/" method="get" target="_blank"
+            rel="noopener noreferrer" aria-labelledby="message-title" aria-describedby="form-intro email-note">
+            <input type="hidden" name="view" value="cm">
+            <input type="hidden" name="fs" value="1">
+            <input type="hidden" name="tf" value="cm">
+            <!-- ONLY place to change the recipient. Temporary test address; the final value must be info@headhunterhairstyling.com -->
+            <input type="hidden" name="to" value="marvinsilverio.dev@gmail.com">
             <div>
               <label for="subject">Subject</label>
-              <input id="subject" name="Subject" type="text">
+              <input id="subject" name="su" type="text">
             </div>
             <div class="message-field">
               <label for="message">Message <span>(required)</span></label>
-              <textarea id="message" name="Message" rows="5" required></textarea>
+              <p id="message-hint">Please include your name and phone number.</p>
+              <textarea id="message" name="body" rows="6" aria-describedby="message-hint" required></textarea>
             </div>
-            <button class="btn btn--primary" type="submit">Send message <svg class="icon" aria-hidden="true"><use href="#mail"/></svg></button>
-            <p id="email-note">This opens your email app with your message ready to send.</p>
+            <button class="btn btn--solid" type="submit">Compose in Gmail <svg class="icon" aria-hidden="true"><use href="#mail"/></svg></button>
+            <p id="email-note">This opens Gmail in a new tab with your message ready to send from your own account. Prefer another email app? Email <a href="mailto:info@headhunterhairstyling.com">info@headhunterhairstyling.com</a> directly.</p>
           </form>
         </section>
       </div>

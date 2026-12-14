@@ -958,16 +958,18 @@ a { color: inherit; text-underline-offset: .25em; }
 .contact-details .socials a { border-color: var(--deep-50); }
 .contact-details .socials a:is(:hover, :focus-visible) { background: var(--deep); }
 
+#contact-form, .message-field {
+  display: flex;
+  flex-direction: column;
+  flex: 1 auto;
+}
 #contact-form {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
   gap: var(--s2);
-  flex: 1;
-  align-content: space-between;
   scroll-margin-top: var(--s4);
 }
 #contact-form label { display: block; margin-bottom: var(--s1); font-weight: 600; }
-#contact-form label span, #email-note {
+#message-hint { margin-bottom: var(--s1); }
+#contact-form label span, #message-hint, #email-note {
   font-size: var(--small);
   font-weight: 400;
   color: var(--deep-80);
@@ -981,7 +983,7 @@ a { color: inherit; text-underline-offset: .25em; }
   background: var(--cream);
   padding: var(--s1) var(--s2);
 }
-#contact-form textarea { resize: vertical; }
+#contact-form textarea { flex: 1 auto; min-height: 9rem; resize: vertical; }
 #contact-form :is(input, textarea):focus {
   outline: 3px solid var(--gold);
   outline-offset: 2px;
@@ -992,7 +994,6 @@ a { color: inherit; text-underline-offset: .25em; }
   border-color: var(--deep);
   box-shadow: inset 4px 0 var(--deep);
 }
-#contact-form .message-field, #contact-form button, #email-note { grid-column: 1 / -1; }
 .contact-map { margin-top: var(--s6); }
 .contact-map iframe { height: clamp(280px, 40vw, 360px); }
 .contact-map .link-arrow { margin: var(--s2) auto 0; }
@@ -1030,7 +1031,7 @@ a { color: inherit; text-underline-offset: .25em; }
 .booth-inquiry a { color: var(--gold); font-weight: 600; min-width: var(--target); }
 .booth-inquiry a:hover { color: var(--cream); }
 @media (min-width: 640px) {
-  #contact-form, .booth-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .booth-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (min-width: 900px) {
   .contact-pair, .booth-layout { grid-template-columns: repeat(2, minmax(0, 1fr)); }

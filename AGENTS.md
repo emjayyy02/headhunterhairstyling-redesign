@@ -29,7 +29,7 @@ This is a school final project and may also be shown to the owner as a concept. 
 - Allowed: rewriting wording, restructuring sections, writing new headings and short microcopy, fixing spelling.
 - Every business fact must come from /content-source.md (built from the old site's screenshots, live pages and the PDF). Prices, names, phone numbers, address and email must match exactly.
 - NEVER invent: reviews, testimonials, star ratings, statistics, awards, certifications, years-of-experience numbers, business hours, prices, services, staff roles, "online booking", or anything the salon does not actually have. Where hours would go, use "Call us for current hours".
-- Appointments are by phone only. The contact form is a demo that uses a mailto: action.
+- Appointments are by phone only. The contact form is a plain HTML form that opens a Gmail compose window (GET to mail.google.com), no JavaScript.
 - The note that all stylists are private contractors and prices may vary must stay visible on the Services page.
 - Safe derived claims: "since 1978", "over four decades", "downtown Pensacola", "barbers and hairstylists on staff".
 
