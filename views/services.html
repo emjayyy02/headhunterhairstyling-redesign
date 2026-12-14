@@ -7,7 +7,10 @@
   <meta name="description" content="Browse prices for haircuts, color, foil color, styling and hair removal at Headhunter Hairstyling in downtown Pensacola. Call 850-433-3308 to book.">
   <meta property="og:title" content="Services &amp; Prices | Headhunter Hairstyling, Pensacola">
   <meta property="og:description" content="Browse prices for haircuts, color, foil color, styling and hair removal at Headhunter Hairstyling in downtown Pensacola. Call 850-433-3308 to book.">
-  <meta property="og:image" content="../images/home-storefront.png">
+  <meta property="og:url" content="https://emjayyy02.github.io/headhunterstyling-redesign/views/services.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:image" content="https://emjayyy02.github.io/headhunterstyling-redesign/images/home-storefront.png">
   <meta property="og:image:alt" content="Headhunter Hairstyling on South Baylen Street in Pensacola">
   <link rel="icon" type="image/png" href="../images/logo-black.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -30,6 +33,7 @@
       <path d="m3 6 9 7 9-7"/>
     </symbol>
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
   </svg>
 
   <header class="site-header">
@@ -252,5 +256,16 @@
       <p class="copyright">© 2026 HeadHunter Hairstyling</p>
     </div>
   </footer>
+
+  <button class="about-fab" type="button" popovertarget="about-site" aria-label="About this website"><span aria-hidden="true">?</span></button>
+  <aside id="about-site" class="about-card" popover role="dialog" aria-labelledby="about-title">
+    <button class="about-close" type="button" popovertarget="about-site" popovertargetaction="hide" aria-label="Close">
+      <svg class="icon" aria-hidden="true"><use href="#close"/></svg>
+    </button>
+    <h2 id="about-title">About this site</h2>
+    <p>Hi, I'm Marvin Silverio. I made this website as a school project: a redesign concept for Headhunter Hairstyling.</p>
+    <p>It is not the salon's official website.</p>
+    <a class="link-arrow" href="https://github.com/emjayyy02" target="_blank" rel="noopener noreferrer">See my GitHub <svg class="icon arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
+  </aside>
 </body>
 </html>
