@@ -1047,61 +1047,72 @@ a { color: inherit; text-underline-offset: .25em; }
 }
 
 /* Motion */
+.stylist-photo::before { transition: transform var(--medium) var(--ease-out); }
+.stylist:is(:hover, :focus-within) .stylist-photo::before { transform: scale(1.07); }
+.price-list > div::before { transition: opacity var(--fast) var(--ease-out); }
+.service-card::after, .brand-row img { transition: opacity var(--medium) var(--ease-out); }
+.portrait::after {
+  transform: scale(.9);
+  transition: transform var(--medium) var(--ease-out), opacity var(--medium) var(--ease-out);
+}
+figure:hover .portrait::after { transform: scale(1); }
+@keyframes enter {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.load-in {
+  animation: enter var(--slow) var(--ease-out) backwards;
+  animation-delay: calc(var(--i, 0) * var(--stagger));
+}
+@supports (animation-timeline: view()) and (animation-range: entry 0% cover 30%) {
+  .reveal, .reveal-group > * {
+    animation: enter auto var(--ease-out) both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 30%;
+  }
+  .stylist-grid > .stylist {
+    animation-range: entry calc(var(--offset, 0) * 4%) cover calc(22% + var(--offset, 0) * 3%);
+  }
+}
+.header-row { transition: grid-template-rows var(--medium) var(--ease-out); }
+.site-header::before { transition: border-radius var(--medium) var(--ease-out); }
+#navigation { transition: visibility 0s var(--medium); }
+.nav-backdrop {
+  transition: opacity var(--medium) var(--ease-out), visibility 0s var(--medium);
+}
+.site-header:has(#nav-toggle:checked, .menu-disclosure[open]) :is(#navigation, .nav-backdrop) { transition-delay: 0s; }
+.site-header:has(#nav-toggle:checked, .menu-disclosure[open]) #navigation :is(a, address) {
+  animation: enter var(--medium) var(--ease-out) backwards;
+  animation-delay: calc(var(--i, 0) * var(--stagger));
+}
+.menu-toggle path { transition: transform var(--medium) var(--ease-out); }
+@media (min-width: 900px) {
+  .header-row, .site-header::before, #navigation, .nav-backdrop { transition: none; }
+  .site-header:has(#nav-toggle:checked, .menu-disclosure[open]) #navigation :is(a, address) { animation: none; }
+}
+/* The solid button switches foreground and fill together for contrast. */
+.underline::after, .link-arrow::after, .btn:not(.btn--solid)::before, .card {
+  transition: transform var(--medium) var(--ease-out);
+}
+.btn, .arrow, .link-arrow .icon, .socials a { transition: transform var(--fast) var(--ease-out); }
+.btn:is(:hover, :focus-visible), .socials a:is(:hover, :focus-visible) { transform: translateY(-2px); }
+:is(.btn, .link-arrow, .service-card):is(:hover, :focus-visible) .arrow, .link-arrow:is(:hover, :focus-visible) .icon { transform: translateX(.3rem); }
+.card:is(:hover, :focus-within) { transform: translateY(-4px); }
+.hover-zoom img { transition: transform var(--slow) var(--ease-out); }
+.hover-zoom:is(:hover, :focus-within) img { transform: scale(1.05); }
+
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
-  .stylist-photo::before { transition: transform var(--medium) var(--ease-out); }
-  .stylist:is(:hover, :focus-within) .stylist-photo::before { transform: scale(1.07); }
-  .price-list > div::before { transition: opacity var(--fast) var(--ease-out); }
   @keyframes hero-zoom { to { transform: scale(1.025); } }
   .hero-photo { animation: hero-zoom var(--loop) var(--ease-in-out) infinite alternate; }
-  .service-card::after, .brand-row img { transition: opacity var(--medium) var(--ease-out); }
-  .portrait::after {
-    transform: scale(.9);
-    transition: transform var(--medium) var(--ease-out), opacity var(--medium) var(--ease-out);
-  }
-  figure:hover .portrait::after { transform: scale(1); }
+
+  /* Independent translation leaves the card hover transform available. */
   @keyframes enter {
-    from { opacity: 0; transform: translateY(var(--s2)); }
-    to { opacity: 1; transform: translateY(0); }
+    from { opacity: 0; translate: 0 var(--s2); }
+    to { opacity: 1; translate: 0 0; }
   }
-  .load-in {
-    animation: enter var(--slow) var(--ease-out) backwards;
-    animation-delay: calc(var(--i, 0) * var(--stagger));
-  }
-  @supports (animation-timeline: view()) {
-    .reveal, .reveal-group > * {
-      animation: enter auto var(--ease-out) both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 30%;
-    }
-    .stylist-grid > .stylist {
-      animation-range: entry calc(var(--offset, 0) * 4%) cover calc(22% + var(--offset, 0) * 3%);
-    }
-  }
-  .header-row { transition: grid-template-rows var(--medium) var(--ease-out); }
-  .site-header::before { transition: border-radius var(--medium) var(--ease-out); }
-  #navigation { transition: visibility 0s var(--medium); }
-  .nav-backdrop {
-    transition: opacity var(--medium) var(--ease-out), visibility 0s var(--medium);
-  }
-  .site-header:has(#nav-toggle:checked, .menu-disclosure[open]) :is(#navigation, .nav-backdrop) { transition-delay: 0s; }
-  .site-header:has(#nav-toggle:checked, .menu-disclosure[open]) #navigation :is(a, address) {
-    animation: enter var(--medium) var(--ease-out) backwards;
-    animation-delay: calc(var(--i, 0) * var(--stagger));
-  }
-  .menu-toggle path { transition: transform var(--medium) var(--ease-out); }
-  @media (min-width: 900px) {
-    .header-row, .site-header::before, #navigation, .nav-backdrop { transition: none; }
-    .site-header:has(#nav-toggle:checked, .menu-disclosure[open]) #navigation :is(a, address) { animation: none; }
-  }
-  /* The solid button switches foreground and fill together for contrast. */
-  .underline::after, .link-arrow::after, .btn:not(.btn--solid)::before, .card {
-    transition: transform var(--medium) var(--ease-out);
-  }
-  .btn, .arrow, .link-arrow .icon, .socials a { transition: transform var(--fast) var(--ease-out); }
-  .btn:is(:hover, :focus-visible), .socials a:hover { transform: translateY(-2px); }
-  :is(.btn, .link-arrow, .service-card):is(:hover, :focus-visible) .arrow, .link-arrow:is(:hover, :focus-visible) .icon { transform: translateX(.3rem); }
-  .card:is(:hover, :focus-within) { transform: translateY(-.25rem); }
-  .hover-zoom img { transition: transform var(--slow) var(--ease-out); }
-  .hover-zoom:is(:hover, :focus-within) img { transform: scale(1.05); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-photo { animation: none; }
 }
